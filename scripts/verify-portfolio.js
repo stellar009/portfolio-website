@@ -1,4 +1,5 @@
 /* E2E verification: cryo theme, decode-in / encode-out, cursor, accordion, mobile menu */
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 const { chromium } = require("/home/z/.npm-global/lib/node_modules/playwright");
 
 const BASE = "http://localhost:3000";

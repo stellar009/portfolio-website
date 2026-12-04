@@ -75,6 +75,14 @@ export const specializations = [
   "WEBGL — DESKTOP & MOBILE",
 ];
 
+export interface Ranking {
+  criteria: string;
+  rank: string;
+  adj: string;
+  raw: string;
+  kind?: "best" | "overall";
+}
+
 export interface Project {
   fileId: string;
   name: string;
@@ -90,6 +98,8 @@ export interface Project {
   playUrl: string;
   playLabel: string;
   sourceUrl: string;
+  rankings?: Ranking[];
+  rankingsNote?: string;
 }
 
 /* Sorted alphabetically: HORIZON RISE → RECOLLECTION → XECUTE */
@@ -213,6 +223,7 @@ export const projects: Project[] = [
     debrief: [
       "Designed an event-driven architecture using a static event bus to fully decouple UI from core game logic, centered on a state-machine round manager.",
       "Architected gameplay fully data-tunable via ScriptableObject configuration, with a TextMeshPro UI, color-coded game-state feedback, and a complete audio pass (CC0 assets).",
+      "Ranked across all six judging criteria of the Official 2026 Unity Game Jam — strongest finish in Sound Design (#511), based on 8 community ratings with median-adjusted scoring.",
     ],
     tech: [
       "Unity 6.6 (2D URP)",
@@ -224,6 +235,48 @@ export const projects: Project[] = [
     playUrl: "https://stellar009.itch.io/xecute",
     playLabel: "PLAY IN BROWSER",
     sourceUrl: "https://github.com/stellar009/XeCute",
+    rankings: [
+      {
+        criteria: "SOUND DESIGN",
+        rank: "511",
+        adj: "2.454",
+        raw: "2.833",
+        kind: "best",
+      },
+      {
+        criteria: "UNIQUENESS / CREATIVITY",
+        rank: "680",
+        adj: "2.165",
+        raw: "2.500",
+      },
+      {
+        criteria: "FUN FACTOR",
+        rank: "702",
+        adj: "1.876",
+        raw: "2.167",
+      },
+      {
+        criteria: "OVERALL",
+        rank: "736",
+        adj: "1.876",
+        raw: "2.167",
+        kind: "overall",
+      },
+      {
+        criteria: "NARRATIVE DESIGN",
+        rank: "741",
+        adj: "1.443",
+        raw: "1.667",
+      },
+      {
+        criteria: "VISUAL DESIGN",
+        rank: "835",
+        adj: "1.443",
+        raw: "1.667",
+      },
+    ],
+    rankingsNote:
+      "RANKS BASED ON 8 RATINGS — SCORES ADJUSTED BY JAM MEDIAN",
   },
 ];
 

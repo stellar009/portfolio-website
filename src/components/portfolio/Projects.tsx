@@ -6,7 +6,85 @@ import { clsx } from "clsx";
 import { Corners, CrossMark, Section, SectionHeader, Tag } from "./hud";
 import { Reveal } from "./Reveal";
 import { D } from "./DecodeText";
-import { projects, type Project } from "./data";
+import { projects, type Project, type Ranking } from "./data";
+
+function VerdictTable({ project }: { project: Project }) {
+  const rows = project.rankings;
+  if (!rows || rows.length === 0) return null;
+  return (
+    <div
+      className="border-b border-line"
+      aria-label={`${project.name} — jam results ranking`}
+    >
+      {/* strip header */}
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 bg-panel-2/60 px-5 py-2 md:px-7">
+        <span className="font-mono text-[10px] font-bold tracking-[0.24em] text-fog-dim">
+          <D text="JAM VERDICT — RESULTS READOUT" delay={140} />
+        </span>
+        {project.rankingsNote && (
+          <span className="font-mono text-[9px] tracking-[0.12em] text-fog-faint">
+            <D text={project.rankingsNote} delay={260} />
+          </span>
+        )}
+      </div>
+
+      {/* column labels */}
+      <div className="grid grid-cols-[minmax(0,1fr),auto,auto] items-baseline gap-x-4 px-5 pb-1.5 pt-3 md:px-7">
+        <span className="font-mono text-[8px] tracking-[0.22em] text-fog-faint">
+          <D text="CRITERIA" delay={180} />
+        </span>
+        <span className="text-right font-mono text-[8px] tracking-[0.22em] text-fog-faint">
+          <D text="RANK" delay={220} />
+        </span>
+        <span className="text-right font-mono text-[8px] tracking-[0.22em] text-fog-faint">
+          <D text="ADJ / RAW" delay={260} />
+        </span>
+      </div>
+
+      {/* rows */}
+      <ul>
+        {rows.map((r: Ranking, i: number) => {
+          const isBest = r.kind === "best";
+          const isOverall = r.kind === "overall";
+          return (
+            <li
+              key={r.criteria}
+              className={clsx(
+                "grid grid-cols-[minmax(0,1fr),auto,auto] items-baseline gap-x-4 px-5 py-[7px] md:px-7",
+                i !== rows.length - 1 && "border-b border-line/60",
+                isBest && "bg-cryo/[0.06]"
+              )}
+            >
+              <span
+                className={clsx(
+                  "min-w-0 font-mono text-[9px] tracking-[0.1em] md:text-[10px]",
+                  isBest
+                    ? "font-bold text-cryo"
+                    : isOverall
+                      ? "font-bold text-fog"
+                      : "text-fog-dim"
+                )}
+              >
+                <D text={r.criteria} delay={200 + i * 70} />
+              </span>
+              <span
+                className={clsx(
+                  "text-right font-mono text-[11px] font-bold tabular-nums",
+                  isBest ? "text-cryo" : isOverall ? "text-fog" : "text-fog-dim"
+                )}
+              >
+                <D text={`#${r.rank}`} delay={240 + i * 70} />
+              </span>
+              <span className="text-right font-mono text-[9px] tabular-nums text-fog-faint md:text-[10px]">
+                <D text={`${r.adj} / ${r.raw}`} delay={280 + i * 70} />
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
 
 function ProjectPanel({ project, index }: { project: Project; index: number }) {
   const [open, setOpen] = useState(false);
@@ -79,6 +157,9 @@ function ProjectPanel({ project, index }: { project: Project; index: number }) {
             </div>
           ))}
         </div>
+
+        {/* jam verdict — results readout */}
+        <VerdictTable project={project} />
 
         {/* debrief toggle */}
         <button
