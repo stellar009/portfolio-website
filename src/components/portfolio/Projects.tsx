@@ -250,18 +250,49 @@ function ProjectPanel({ project, index }: { project: Project; index: number }) {
                     </span>
                     <span aria-hidden>↗</span>
                   </a>
-                  <a
-                    href={project.sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-cursor-label="CODE"
-                    className="group/link flex items-center justify-between border border-line-strong px-3.5 py-2.5 font-mono text-[11px] font-bold tracking-[0.16em] text-fog-dim transition-colors hover:border-cryo hover:text-cryo"
-                  >
-                    <span>
-                      <D text="◆ SOURCE ON GITHUB" delay={360} />
-                    </span>
-                    <span aria-hidden>↗</span>
-                  </a>
+                  {project.secondPlayUrl && (
+                    <a
+                      href={project.secondPlayUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-cursor-label="PC"
+                      className="group/link flex items-center justify-between border border-line-strong px-3.5 py-2.5 font-mono text-[11px] font-bold tracking-[0.16em] text-fog transition-colors hover:border-cryo hover:bg-cryo hover:text-ink"
+                    >
+                      <span>
+                        <D
+                          text={`▼ ${project.secondPlayLabel}`}
+                          delay={330}
+                        />
+                      </span>
+                      <span aria-hidden>↗</span>
+                    </a>
+                  )}
+                  {project.sourceUrl ? (
+                    <a
+                      href={project.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-cursor-label="CODE"
+                      className="group/link flex items-center justify-between border border-line-strong px-3.5 py-2.5 font-mono text-[11px] font-bold tracking-[0.16em] text-fog-dim transition-colors hover:border-cryo hover:text-cryo"
+                    >
+                      <span>
+                        <D text="◆ SOURCE ON GITHUB" delay={360} />
+                      </span>
+                      <span aria-hidden>↗</span>
+                    </a>
+                  ) : (
+                    project.closedSource && (
+                      <div
+                        aria-label="Closed source — no public repository"
+                        className="flex items-center justify-between border border-dashed border-line px-3.5 py-2.5 font-mono text-[11px] font-bold tracking-[0.16em] text-fog-faint"
+                      >
+                        <span>
+                          <D text="◇ CLOSED SOURCE" delay={360} />
+                        </span>
+                        <span aria-hidden>—</span>
+                      </div>
+                    )
+                  )}
                 </div>
               </div>
             </div>
@@ -279,7 +310,7 @@ export function Projects() {
         index="// 02"
         code="MISSION LOG"
         title="Project Archive"
-        bracket="3 OPERATIONS ON RECORD"
+        bracket="4 OPERATIONS ON RECORD"
         note="SORTED A → Z"
       />
 
@@ -292,7 +323,7 @@ export function Projects() {
 
       <Reveal className="mt-8 flex items-center justify-between">
         <span className="font-mono text-[10px] tracking-[0.24em] text-fog-faint">
-          <D text="END OF ARCHIVE — 03 FILES INDEXED" />
+          <D text="END OF ARCHIVE — 04 FILES INDEXED" />
         </span>
         <span className="font-mono text-[10px] tracking-[0.24em] text-fog-faint">
           <D text="▶ NEXT DEPLOYMENT: TBA" delay={120} />

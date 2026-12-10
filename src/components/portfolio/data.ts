@@ -37,7 +37,7 @@ export const operative = {
 };
 
 export const heroReadouts = [
-  { k: "TITLES SHIPPED", v: "03" },
+  { k: "TITLES SHIPPED", v: "04" },
   { k: "PRIMARY STACK", v: "UNITY 6 · C# · URP/HDRP" },
   { k: "CERTIFICATION", v: "UNITY JUNIOR PROGRAMMER" },
   { k: "SPECIALIZATION", v: "PERF / TECHNICAL ART" },
@@ -45,9 +45,9 @@ export const heroReadouts = [
 
 export const aboutStats = [
   {
-    value: "03",
+    value: "04",
     label: "SHIPPED TITLES",
-    note: "3D PUZZLE · 2D PLATFORMER · WEBGL",
+    note: "3D PUZZLE · 2D PLATFORMER · CARD · SURVIVAL FPS",
   },
   {
     value: "58%",
@@ -97,12 +97,15 @@ export interface Project {
   tech: string[];
   playUrl: string;
   playLabel: string;
-  sourceUrl: string;
+  sourceUrl?: string;
+  secondPlayUrl?: string;
+  secondPlayLabel?: string;
+  closedSource?: boolean;
   rankings?: Ranking[];
   rankingsNote?: string;
 }
 
-/* Sorted alphabetically: HORIZON RISE → RECOLLECTION → XECUTE */
+/* Sorted alphabetically: HORIZON RISE → LOOK ME → RECOLLECTION → XECUTE */
 export const projects: Project[] = [
   {
     fileId: "M-01",
@@ -148,6 +151,50 @@ export const projects: Project[] = [
   },
   {
     fileId: "M-02",
+    name: "LOOK ME",
+    subtitle: "3D SURVIVAL FPS — UNITY · WEBGL + WINDOWS",
+    role: "GAME DEVELOPER",
+    date: "04 — 13 DEC 2026",
+    event: "7DFPS 2026 GAME JAM",
+    status: "JAM BUILD",
+    summary:
+      "A 90-second survival FPS where every Cubie enemy runs its own attacking brain — watch them, adapt, and stay alive. Built for the 7DFPS 2026 jam and shipped as a browser build and a native Windows build.",
+    stats: [
+      {
+        value: "90 SEC",
+        label: "SURVIVAL WINDOW",
+        note: "OUTLAST THE CUBIES",
+      },
+      {
+        value: "02",
+        label: "SHIPPED BUILDS",
+        note: "WEBGL BROWSER + WINDOWS PC",
+      },
+      {
+        value: "3D",
+        label: "FIRST-PERSON",
+        note: "SURVIVAL — 7DFPS 2026",
+      },
+      {
+        value: "00",
+        label: "GEN-AI ASSETS",
+        note: "JAM RULE — NO GEN AI",
+      },
+    ],
+    debrief: [
+      "Built the core loop around watching and adapting: survive 90 seconds against Cubies that each carry their own attack brain, so every enemy hunts the player differently instead of following one shared routine.",
+      "Shipped two builds from one Unity project — an HTML5 WebGL build playable straight in the browser and a native Windows build — published as separate itch.io pages under the same title for the jam.",
+      "Kept the entire build gen-AI-free per 7DFPS rules, with freesound.org background music and Google Fonts typography for the UI.",
+    ],
+    tech: ["Unity", "C#", "WebGL", "Windows Build"],
+    playUrl: "https://stellar009.itch.io/look-me",
+    playLabel: "PLAY IN BROWSER",
+    secondPlayUrl: "https://stellar009.itch.io/look-me-pc",
+    secondPlayLabel: "DOWNLOAD FOR PC",
+    closedSource: true,
+  },
+  {
+    fileId: "M-03",
     name: "RECOLLECTION",
     subtitle: "2D PUZZLE-PLATFORMER — UNITY (URP 2D)",
     role: "GAME DEVELOPER",
@@ -189,7 +236,7 @@ export const projects: Project[] = [
     sourceUrl: "https://github.com/stellar009/ReCollection",
   },
   {
-    fileId: "M-03",
+    fileId: "M-04",
     name: "XECUTE",
     subtitle: "BROWSER 2D CARD GAME — UNITY 6.6 · WEBGL",
     role: "GAME DEVELOPER",
@@ -347,6 +394,6 @@ export const bootLines = [
   "> LOADING RENDER PIPELINES ... URP / HDRP",
   "> THEME PROFILE LOADED — CRYO / AZURE R6",
   "> CALIBRATING HUD ELEMENTS",
-  "> RETRIEVING MISSION LOG [3 FILES]",
+  "> RETRIEVING MISSION LOG [4 FILES]",
   "> ACCESS GRANTED — WELCOME, OPERATOR",
 ];
